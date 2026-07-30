@@ -1,58 +1,90 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import BackgroundParticles from "./BackgroundParticles";
 
-const HeroScene = dynamic(() => import("@/components/HeroScene"), {
-  ssr: false,
-  loading: () => <div className="absolute inset-0 bg-[#FAFAFA]" />,
-});
+function useAutoPlayOnView(videoRef: React.RefObject<HTMLVideoElement | null>) {
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.autoplay = true;
+    el.muted = true;
+    el.loop = true;
+    el.playsInline = true;
+
+    let obs: IntersectionObserver | null = null;
+    obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!el) return;
+          if (entry.isIntersecting) {
+            el.play().catch(() => {});
+          } else {
+            try {
+              el.pause();
+            } catch {}
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    obs.observe(el);
+    return () => obs && obs.disconnect();
+  }, [videoRef]);
+}
 
 export default function Hero() {
   const { scrollYProgress } = useScroll();
   const textOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0.55]);
   const textY = useTransform(scrollYProgress, [0, 0.16], [0, -30]);
 
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  useAutoPlayOnView(videoRef);
+  const cardVideoRef = useRef<HTMLVideoElement | null>(null);
+  useAutoPlayOnView(cardVideoRef);
+
   return (
-    <section id="top" className="relative h-screen min-h-screen overflow-hidden bg-[#FAFAFA] text-slate-950">
-      <HeroScene />
+    <section id="top" className="relative overflow-hidden text-slate-950">
+      <video
+        ref={videoRef}
+        src="/References/back.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover z-0"
+        aria-hidden="true"
+      />
 
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.10),rgba(255,255,255,0.05))] backdrop-blur-[2px]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(247,148,29,0.14),transparent_18%),radial-gradient(circle_at_bottom_right,rgba(247,148,29,0.08),transparent_22%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,246,233,0.04))] backdrop-blur-[1px] z-5" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(249,115,22,0.06),transparent_20%),radial-gradient(circle_at_bottom_right,rgba(251,191,36,0.04),transparent_22%)] z-6" />
 
-      <div className="pointer-events-none absolute right-6 top-20 hidden h-64 w-72 rounded-[2.5rem] border border-white/25 bg-white/10 shadow-[0_32px_80px_-48px_rgba(15,23,42,0.3)] backdrop-blur-2xl md:block">
-        <div className="absolute inset-x-0 top-0 h-24 rounded-t-[2.5rem] bg-gradient-to-br from-orange-400/20 to-yellow-300/10" />
-        <div className="relative flex h-full flex-col justify-end gap-4 p-6 text-slate-50">
-          <p className="text-xs uppercase tracking-[0.3em] text-orange-100/90">Featured story</p>
-          <p className="text-2xl font-semibold leading-tight">Elegant transaction flow for premium sellers.</p>
-          <div className="rounded-3xl bg-white/12 p-4 text-sm text-slate-100 ring-1 ring-white/10">
-            <span className="font-semibold text-orange-100">120+</span> curated stores activated in 24h.
-          </div>
-        </div>
+      <div className="absolute inset-0 z-10 pointer-events-none">
+        <BackgroundParticles />
       </div>
 
-      <div className="relative z-10 mx-auto flex h-full max-w-6xl items-center px-6 py-24 sm:px-10">
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-6 py-16 sm:px-10 lg:flex-row lg:items-center lg:justify-between">
         <motion.div
-          className="w-full max-w-3xl space-y-8"
+          className="w-full max-w-2xl space-y-8 text-center lg:text-left"
           style={{ opacity: textOpacity, y: textY }}
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center rounded-full border border-orange-200/70 bg-orange-50/70 px-4 py-2 text-sm font-semibold text-orange-900 backdrop-blur-sm">
-            Premium marketplace experience for local businesses
-          </div>
           <div className="space-y-6">
-            <h1 className="text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              Marketplace for modern sellers and buyers.
+            <h1 className="text-4xl font-extrabold tracking-tight text-black sm:text-5xl lg:text-6xl">
+              <span className="block">Marketplace for modern sellers and buyers.</span>
             </h1>
-            <p className="max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">
+            <p className="text-lg leading-8 text-slate-700 sm:text-xl">
               A premium digital marketplace platform that connects storefronts, orders, and customers with elegant motion, glass-like surfaces, and warm orange accents.
             </p>
           </div>
 
           <motion.div
-            className="flex flex-col gap-4 sm:flex-row"
+            className="flex flex-col gap-4 sm:flex-row sm:justify-start"
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.12, ease: "easeOut" }}
@@ -65,27 +97,37 @@ export default function Hero() {
             </a>
             <a
               href="#how-it-works"
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/90 px-8 py-4 text-sm font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-slate-50"
+              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-8 py-4 text-sm font-semibold text-white transition hover:border-orange-200/40 hover:bg-white/15"
             >
               Watch Demo
             </a>
           </motion.div>
+        </motion.div>
 
-          <motion.div
-            className="grid gap-4 sm:grid-cols-2"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.22, ease: "easeOut" }}
-          >
-            <div className="rounded-[2rem] border border-slate-200/70 bg-white/85 p-5 shadow-[0_30px_90px_-66px_rgba(15,23,42,0.15)] backdrop-blur-md">
-              <p className="text-xs uppercase tracking-[0.28em] text-slate-500">Connected commerce</p>
-              <p className="mt-4 text-2xl font-semibold text-slate-950">Sellers, orders, and buyers in one flow</p>
+        <motion.div
+          className="w-full max-w-2xl"
+          initial={{ opacity: 0, scale: 0.98 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+        >
+          <div className="w-full h-[40vh] sm:h-[48vh] md:h-[52vh] lg:h-[58vh] xl:h-[62vh] overflow-hidden rounded-[2rem] border border-orange-200/40 bg-white/80 shadow-[0_40px_120px_-60px_rgba(249,115,22,0.18)] backdrop-blur-xl">
+            <div className="relative w-full h-full flex items-center justify-center bg-white/60">
+              <video
+                ref={cardVideoRef}
+                src="/References/hero.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="h-full w-full object-cover"
+                aria-hidden="true"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-orange-50/70" aria-hidden="true" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.16),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(249,115,22,0.12),transparent_28%)]" aria-hidden="true" />
             </div>
-            <div className="rounded-[2rem] border border-slate-200/70 bg-white/80 p-5 shadow-[0_30px_90px_-66px_rgba(15,23,42,0.12)] backdrop-blur-md">
-              <p className="text-xs uppercase tracking-[0.28em] text-slate-500">Smart marketplace</p>
-              <p className="mt-4 text-2xl font-semibold text-slate-950">Elegant execution with modern motion</p>
-            </div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

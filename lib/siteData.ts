@@ -1,36 +1,35 @@
 export const navLinks = [
-  { label: "Product", href: "#product" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Resources", href: "#resources" },
+  { label: "Home", href: "#top" },
+  { label: "How it Works", href: "#how-it-works" },
+  { label: "Features", href: "#features" },
   { label: "About", href: "#about" },
+  { label: "Contact Us", href: "#contact" },
+  { label: "Why Mapalz", href: "#why" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export const roleCards = [
   {
     role: "For Wholesalers",
-    title: "Turn inventory into opportunity.",
-    description:
-      "Connect your products with a growing network of sellers and expand your reach without adding complexity.",
-    labels: ["Product Catalog", "Wholesale Pricing", "MOQ", "Inventory", "Supplier Network"],
-    cta: "Explore for Wholesalers",
+    title: "Ship more inventory with confidence.",
+    description: "Publish products, manage pricing, and connect with sellers in one place.",
+    labels: ["Catalog", "Pricing", "MOQ", "Inventory"],
+    cta: "Explore Wholesalers",
     tone: "warm",
   },
   {
     role: "For Sellers",
-    title: "Build your business without building the supply chain.",
-    description:
-      "Discover products, connect with suppliers, and create your storefront from one connected ecosystem.",
-    labels: ["Discover Products", "Import Products", "Build Storefront", "Manage Orders", "Grow Your Business"],
+    title: "Source trending goods fast.",
+    description: "Find wholesale products, import them quickly, and launch your storefront.",
+    labels: ["Discover", "Import", "Sell", "Grow"],
     cta: "Start Selling",
     tone: "bright",
   },
   {
     role: "For Customers",
-    title: "Discover more. Shop seamlessly.",
-    description:
-      "Explore products from a connected ecosystem of sellers and enjoy a simple shopping experience.",
-    labels: ["Discover", "Compare", "Shop", "Track"],
+    title: "Shop a connected marketplace.",
+    description: "Browse curated products, compare options, and checkout with ease.",
+    labels: ["Browse", "Compare", "Buy", "Track"],
     cta: "Start Shopping",
     tone: "calm",
   },

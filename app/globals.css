@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f4ef;
-  --foreground: #0f172a;
-  --surface: #ffffff;
-  --surface-muted: #f1efe9;
-  --border: rgba(15, 23, 42, 0.08);
-  --brand-strong: #ff7a2f;
-  --brand-warm: #ffb347;
-  --brand-soft: #fff0de;
+  --background: #fbf4ec;
+  --foreground: #111827;
+  --surface: #fff7ef;
+  --surface-muted: #f8efe4;
+  --border: rgba(148, 98, 33, 0.14);
+  --brand-strong: #f97316;
+  --brand-warm: #fb923c;
+  --brand-soft: #fef3e2;
+  --brand-muted: #f9a825;
+  --accent: #f59e0b;
+  --text-muted: #6b7280;
 }
 
 @theme inline {
@@ -59,4 +62,18 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
