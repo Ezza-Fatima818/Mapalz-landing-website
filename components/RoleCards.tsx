@@ -36,7 +36,7 @@ export default function RoleCards() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               whileHover={{ y: -10, scale: 1.01 }}
-              className="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-orange-50 p-6 shadow-[0_24px_80px_-52px_rgba(15,23,42,0.2)] transition duration-500 ease-out hover:border-transparent hover:shadow-[0_32px_120px_-56px_rgba(15,23,42,0.18)] hover:bg-gradient-to-br hover:from-orange-400 hover:via-orange-300 hover:to-amber-300"
+              className="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-orange-50 p-6 shadow-[0_24px_80px_-52px_rgba(15,23,42,0.2)] transition duration-500 ease-out hover:border-amber-200/70 hover:shadow-[0_32px_110px_-54px_rgba(15,23,42,0.16)] hover:bg-gradient-to-br hover:from-orange-100 hover:via-orange-50 hover:to-amber-50"
             >
               {role.role === "For Wholesalers" ? (
                 <div className="pointer-events-none absolute -top-8 right-6 z-20 flex h-28 w-28 items-center justify-center">
